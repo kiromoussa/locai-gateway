@@ -1,0 +1,22 @@
+# Optional. Only needed if you want centralized virtual keys instead of
+# bring-your-own-key passthrough. Point LOCAI_GATEWAY_CONFIG at a copy of
+# this file (see .env.example).
+#
+# The client authenticates to the gateway using the virtual key's *id*
+# (the map key below, e.g. "team-marketing") as its Authorization/x-api-key
+# value. The gateway swaps in `upstream_key` before forwarding.
+
+virtual_keys:
+  team-marketing:
+    upstream_key: "sk-real-openai-key-for-marketing-team"
+    provider: openai
+    allowed_models: ["gpt-4o-mini"]
+    rpm: 60
+    redact_mode: mask
+
+  team-support-anthropic:
+    upstream_key: "sk-ant-real-key-for-support-team"
+    provider: anthropic
+    allowed_models: ["claude-3-5-haiku-20241022"]
+    rpm: 30
+    redact_mode: block

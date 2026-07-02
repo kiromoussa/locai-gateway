@@ -1,0 +1,16 @@
+services:
+  locai-gateway:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      - LOCAI_GATEWAY_OPENAI_UPSTREAM=${LOCAI_GATEWAY_OPENAI_UPSTREAM:-https://api.openai.com}
+      - LOCAI_GATEWAY_ANTHROPIC_UPSTREAM=${LOCAI_GATEWAY_ANTHROPIC_UPSTREAM:-https://api.anthropic.com}
+      - LOCAI_GATEWAY_REDACT_MODE=${LOCAI_GATEWAY_REDACT_MODE:-off}
+      - LOCAI_GATEWAY_MAX_TURNS=${LOCAI_GATEWAY_MAX_TURNS:-0}
+      - LOCAI_GATEWAY_MAX_SESSION_TOKENS=${LOCAI_GATEWAY_MAX_SESSION_TOKENS:-0}
+    volumes:
+      - locai-gateway-data:/data
+
+volumes:
+  locai-gateway-data:
